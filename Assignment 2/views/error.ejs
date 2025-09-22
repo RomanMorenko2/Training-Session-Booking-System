@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header') %>
+    <title>Error</title>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    <h1>Error <%= error.status %></h1>
+    <p><%= error.message %></p>
+</body>
+</html>

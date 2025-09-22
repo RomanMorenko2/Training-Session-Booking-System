@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <%- include('partials/header') %>
+    <%- include('partials/nav') %>
+        <h1><%= title %></h1>
+        <body>
+            <form action="/booking/update_complete" method="post">
+                
+                <label>Name</label>
+                <input type="hidden" name="__id" value="<%= booking._id %>">
+                <input type="text" name="name" value ="<%=booking.name%>" required><br><br>
+                <label>User ID (10 characters)</label>
+                <input type="text" name="userId" maxlength="10" pattern="\d+" value ="<%=booking.userId%>" required><br><br>
+
+                <label>Training Date</label>
+                <input type="date" name="trainingDate" min="<%= new Date().toISOString().split('T')[0] %>"  value="<%= new Date(booking.trainingDate).toISOString().split('T')[0] %>" required><br><br>
+
+                <label>Card Number</label>
+                <input type="text" name="cardNumber" pattern="\d+"  maxlength="16"value ="<%=booking.cardNumber%>"  required><br><br>
+
+                <label>Expiry Date</label>
+                <input type="text" name="expiryDate" pattern="\d+" maxlength="4" value ="<%=booking.expiryDate%>" required><br><br>
+
+                <label>Security Code</label>
+                <input type="text" name="securityCode" pattern="\d+" maxlength="3" value ="<%=booking.securityCode%>"required><br><br>
+                 
+                <button type="submit">Submit</button>
+            </form>
+        </body>

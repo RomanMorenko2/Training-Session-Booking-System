@@ -1,0 +1,32 @@
+<html>
+    <%- include('partials/header') %>
+    <%- include('partials/nav') %>
+    <div class="wrapper">
+        <h1><%= title %><%=user%></h1>
+        <body>
+            <table class="table table-inverse">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>User ID</th>
+                        <th>Training Date</th>
+                        <th>Card Number</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% for(var i=0; i < sorted_bookings.length; i++) { %>
+                        <tr>
+                            <td><%= sorted_bookings[i].name %></td>
+                            <td><%= sorted_bookings[i].userId %></td>
+                            <td><%= new Date(sorted_bookings[i].trainingDate).toLocaleDateString('en-GB') %></td>
+                            <td><%= sorted_bookings[i].cardNumber %></td>
+                            <td><a href="/booking/update/<%= sorted_bookings[i]._id %>">Update</a></td>
+                            <td><a href="/booking/delete/<%= sorted_bookings[i]._id %>">Delete</a></td>
+                    <% } %> 
+                        </tr>
+                </tbody>
+            </table>
+        </body>
+    </div>

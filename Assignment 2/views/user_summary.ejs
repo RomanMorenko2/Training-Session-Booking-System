@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <%- include('partials/header') %>
+    <%- include('partials/nav') %>
+        <h1><%= title %></h1>
+        <body>
+            <p>In order to get a summary please enter:</p>
+            <ul>Name of a user</ul>
+            <ul>Dates that you want to cover in a summary</ul>
+            <form action="/booking/summary_complete" method="post">
+                <label>Name</label>
+                <input type="text" name="name" required><br><br>
+                <label>Date from</label>
+                <input type = "date" name="date_from">
+                <label>Date to</label>
+                <input type = "date" name="date_to">
+                <button type="submit">Submit</button>
+            </form>
+        </body>

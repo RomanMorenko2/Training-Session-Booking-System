@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/header') %>
+
+    <title>Help Page</title>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    <p>Are you struggling with something on our website?Leave your query below and our specialists will help you as soon as possible!</p>
+    <form action="/help/submit_query" method="post">
+        <label for="query">Leave Your Query:</label><br>
+        <div class="query">
+        <input type="text"  name="query" placeholder="Type your query here..." required >
+        </div>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
